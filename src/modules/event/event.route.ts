@@ -21,4 +21,7 @@ router.post(
 // get all events
 router.get('/', catchAsync(eventController.getAllEvents));
 
+// get event by id
+router.get('/:id', catchAsync(eventController.getEventById));
+
 export const eventRoute = router;

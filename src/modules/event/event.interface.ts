@@ -1,4 +1,4 @@
-export interface IEvent { 
+export interface IEvent {
     id: number;
     title: string;
     description: string;
@@ -9,12 +9,17 @@ export interface IEvent {
     available_seats: number;
     price: string;
     organizer_id: number;
+    organizer: {
+        id: number;
+        name: string;
+        email: string;
+    };
     created_at: Date;
     updated_at: Date;
 }
 
 // Event creation payload
-export interface ICreateEventPayload { 
+export interface ICreateEventPayload {
     title: string;
     description: string;
     category: string;
@@ -25,7 +30,7 @@ export interface ICreateEventPayload {
 }
 
 // Event update Payload
-export interface IUpdateEventPayload { 
+export interface IUpdateEventPayload {
     title?: string;
     description?: string;
     category?: string;

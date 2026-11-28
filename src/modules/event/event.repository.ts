@@ -49,9 +49,28 @@ const getAllEvents = async (search?: string): Promise<IEvent[]> => {
 const getEventById = async (id: number): Promise<IEvent | null> => {
     const result = await pool.query(
         `
-        SELECT *
+        SELECT
+            events.id,
+            events.title,
+            events.description,
+            events.category,
+            events.date,
+            events.location,
+            events.total_seats,
+            events.available_seats,
+            events.price,
+            events.organizer_id,
+            json_build_object(
+                'id', users.id,
+                'name', users.name,
+                'email', users.email
+            ) AS organizer,
+            events.created_at,
+            events.updated_at
         FROM events
-        WHERE id = $1
+        INNER JOIN users
+            ON events.organizer_id = users.id
+        WHERE events.id = $1
         `,
         [id]
     );
