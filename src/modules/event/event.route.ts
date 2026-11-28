@@ -1,35 +1,24 @@
 import authMiddleware from '../../middleware/auth.middleware';
 import authorizeRole from '../../middleware/authorizeRole';
 
-import { Router, type Request, type Response } from 'express';
+import { Router } from 'express';
 import validateRequest from '../../middleware/validateRequest';
-import { createEventValidationSchema } from './event.validation';
 import catchAsync from '../../utils/catchAsync';
 import { eventController } from './event.controller';
+import { createEventValidationSchema } from './event.validation';
 
 const router = Router();
 
+// create event
 router.post(
     '/',
     authMiddleware,
     authorizeRole('organizer'),
     validateRequest(createEventValidationSchema),
     catchAsync(eventController.createEvent)
-)
-
-router.get(
-    '/test-organizer',
-    authMiddleware,
-    authorizeRole('organizer'),
-    (req: Request, res: Response) => {
-        res.status(200).json({
-            success: true,
-            message: 'Organizer access granted',
-            data: {
-                user: req.user
-            }
-        });
-    }
 );
+
+// get all events
+router.get('/', catchAsync(eventController.getAllEvents));
 
 export const eventRoute = router;

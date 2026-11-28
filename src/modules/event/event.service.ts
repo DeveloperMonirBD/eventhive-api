@@ -7,7 +7,15 @@ const createEvent = async (payload: ICreateEventPayload, organizerId: number) =>
     return result
 };
 
+// get all events
+const getAllEvents = async (search?: string) => { 
+    const result = await eventRepository.getAllEvents(search);
+
+    return result
+}
+
 
 export const eventService = {
-    createEvent
-}
+    createEvent,
+    getAllEvents
+};
