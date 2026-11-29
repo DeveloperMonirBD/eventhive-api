@@ -106,7 +106,7 @@ export const initDB = async () => {
             EXECUTE FUNCTION update_updated_at();
         `);
 
-        await console.log('Database connected successfully!');
+        console.log('Database connected successfully!');
     } catch (error) {
         console.error('Database connection failed:', error);
         throw error;

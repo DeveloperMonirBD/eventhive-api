@@ -79,7 +79,6 @@ const getEventById = async (id: number): Promise<IEvent | null> => {
 };
 
 // update event
-
 const updateEvent = async (payload: IUpdateEventPayload, id: number, organizerId: number) => {
     const client = await pool.connect();
 
@@ -196,25 +195,57 @@ const updateEvent = async (payload: IUpdateEventPayload, id: number, organizerId
     }
 };
 
-
 // delete event
-const deleteEvent = async (id: number, organizerId: number): Promise<boolean> => {
-    const result = await pool.query(
+
+type TDeleteEventResult =
+    | { status: 'deleted' }
+    | { status: 'not_found' }
+    | { status: 'forbidden' }
+    | { status: 'has_confirmed_bookings' };
+
+const deleteEvent = async (id: number, organizerId: number): Promise<TDeleteEventResult> => {
+    const eventResult = await pool.query(
+        `
+        SELECT id, organizer_id
+        FROM events
+        WHERE id = $1
+        `,
+        [id]
+    );
+
+    if (eventResult.rows.length === 0) {
+        return { status: 'not_found' };
+    }
+
+    if (eventResult.rows[0].organizer_id !== organizerId) {
+        return { status: 'forbidden' };
+    }
+
+    const bookingResult = await pool.query(
+        `
+        SELECT id
+        FROM bookings
+        WHERE event_id = $1
+          AND status = 'confirmed'
+        LIMIT 1
+        `,
+        [id]
+    );
+
+    if (bookingResult.rows.length > 0) {
+        return { status: 'has_confirmed_bookings' };
+    }
+
+    await pool.query(
         `
         DELETE FROM events
         WHERE id = $1
           AND organizer_id = $2
-          AND NOT EXISTS (
-              SELECT 1
-              FROM bookings
-              WHERE bookings.event_id = events.id
-          )
-        RETURNING id
         `,
         [id, organizerId]
     );
 
-    return (result.rowCount ?? 0) > 0;
+    return { status: 'deleted' };
 };
 
 export const eventRepository = {

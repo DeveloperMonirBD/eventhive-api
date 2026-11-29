@@ -26,8 +26,7 @@ const getEventById = async (id: number) => {
     return result;
 };
 
-// update Event
-
+// update event
 const updateEvent = async (payload: IUpdateEventPayload, id: number, organizerId: number) => {
     const result = await eventRepository.updateEvent(payload, id, organizerId);
 
@@ -46,10 +45,29 @@ const updateEvent = async (payload: IUpdateEventPayload, id: number, organizerId
     return result.data;
 };
 
+// Delete event
+const deleteEvent = async (id: number, organizerId: number) => {
+    const result = await eventRepository.deleteEvent(id, organizerId);
+
+    if (result.status === 'not_found') {
+        throw new AppError(404, 'Event not found');
+    }
+
+    if (result.status === 'forbidden') {
+        throw new AppError(403, 'You do not have permission to delete this event');
+    }
+
+    if (result.status === 'has_confirmed_bookings') {
+        throw new AppError(400, 'Cannot delete event with confirmed bookings');
+    }
+
+    return null;
+};
 
 export const eventService = {
     createEvent,
     getAllEvents,
     getEventById,
-    updateEvent
+    updateEvent,
+    deleteEvent
 };

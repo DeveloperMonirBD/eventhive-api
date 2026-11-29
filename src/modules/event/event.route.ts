@@ -33,4 +33,12 @@ router.patch(
     catchAsync(eventController.updateEvent)
 );
 
+// delete event
+router.delete(
+    '/:id',
+    authMiddleware,
+    authorizeRole('organizer'),
+    catchAsync(eventController.deleteEvent)
+);
+
 export const eventRoute = router;
