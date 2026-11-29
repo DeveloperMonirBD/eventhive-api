@@ -5,7 +5,7 @@ import { Router } from 'express';
 import validateRequest from '../../middleware/validateRequest';
 import catchAsync from '../../utils/catchAsync';
 import { eventController } from './event.controller';
-import { createEventValidationSchema } from './event.validation';
+import { createEventValidationSchema, updateEventValidationSchema } from './event.validation';
 
 const router = Router();
 
@@ -23,5 +23,14 @@ router.get('/', catchAsync(eventController.getAllEvents));
 
 // get event by id
 router.get('/:id', catchAsync(eventController.getEventById));
+
+// update event
+router.patch(
+    '/:id',
+    authMiddleware,
+    authorizeRole('organizer'),
+    validateRequest(updateEventValidationSchema),
+    catchAsync(eventController.updateEvent)
+);
 
 export const eventRoute = router;

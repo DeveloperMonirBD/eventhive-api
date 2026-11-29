@@ -79,47 +79,123 @@ const getEventById = async (id: number): Promise<IEvent | null> => {
 };
 
 // update event
-const updateEvent = async (
-    payload: IUpdateEventPayload,
-    id: number,
-    organizerId: number
-): Promise<IEvent | null> => {
-    const { title, description, category, date, location, total_seats, price } = payload;
 
-    const result = await pool.query(
-        `
-        UPDATE events SET
-            title = COALESCE($1, title),
-            description = COALESCE($2, description),
-            category = COALESCE($3, category),
-            date = COALESCE($4, date),
-            location = COALESCE($5, location),
-            total_seats = COALESCE($6, total_seats),
-            available_seats = available_seats +
-                (COALESCE($6, total_seats) - total_seats),
-            price = COALESCE($7, price),
-            updated_at = NOW()
-        WHERE id = $8
-          AND organizer_id = $9
-          AND COALESCE($6, total_seats) >=
-              (total_seats - available_seats)
-        RETURNING *
-        `,
-        [
-            title ?? null,
-            description ?? null,
-            category ?? null,
-            date ?? null,
-            location ?? null,
-            total_seats ?? null,
-            price ?? null,
-            id,
-            organizerId
-        ]
-    );
+const updateEvent = async (payload: IUpdateEventPayload, id: number, organizerId: number) => {
+    const client = await pool.connect();
 
-    return result.rows[0] ?? null;
+    try {
+        await client.query('BEGIN');
+
+        // Check Event and lock the row
+        const eventResult = await client.query(
+            `
+            SELECT id, organizer_id
+            FROM events
+            WHERE id = $1
+            FOR UPDATE
+            `,
+            [id]
+        );
+
+        if (eventResult.rows.length === 0) {
+            await client.query('ROLLBACK');
+            return { status: 'not_found' as const };
+        }
+
+        if (eventResult.rows[0].organizer_id !== organizerId) {
+            await client.query('ROLLBACK');
+            return { status: 'forbidden' as const };
+        }
+
+        const { title, description, category, date, location, total_seats, price } = payload;
+
+        const fields: string[] = [];
+        const values: (string | number)[] = [];
+
+        if (title !== undefined) {
+            values.push(title);
+            fields.push(`title = $${values.length}`);
+        }
+
+        if (description !== undefined) {
+            values.push(description);
+            fields.push(`description = $${values.length}`);
+        }
+
+        if (category !== undefined) {
+            values.push(category);
+            fields.push(`category = $${values.length}`);
+        }
+
+        if (date !== undefined) {
+            values.push(date);
+            fields.push(`date = $${values.length}`);
+        }
+
+        if (location !== undefined) {
+            values.push(location);
+            fields.push(`location = $${values.length}`);
+        }
+
+        if (price !== undefined) {
+            values.push(price);
+            fields.push(`price = $${values.length}`);
+        }
+
+        // Update seats only when total_seats is provided
+        if (total_seats !== undefined) {
+            const soldResult = await client.query(
+                `
+                SELECT COALESCE(SUM(tickets_booked), 0) AS sold
+                FROM bookings
+                WHERE event_id = $1
+                  AND status = 'confirmed'
+                `,
+                [id]
+            );
+
+            const sold = Number(soldResult.rows[0].sold);
+
+            if (total_seats < sold) {
+                await client.query('ROLLBACK');
+                return { status: 'insufficient_seats' as const };
+            }
+
+            values.push(total_seats);
+
+            fields.push(`total_seats = $${values.length}`);
+            fields.push(`available_seats = $${values.length} - ${sold}`);
+        }
+
+        fields.push('updated_at = NOW()');
+
+        values.push(id);
+        const idIndex = values.length;
+
+        const result = await client.query(
+            `
+            UPDATE events
+            SET ${fields.join(', ')}
+            WHERE id = $${idIndex}
+            RETURNING *
+            `,
+            values
+        );
+
+        await client.query('COMMIT');
+
+        return {
+            status: 'updated' as const,
+            data: result.rows[0] as IEvent
+        };
+    } catch (error) {
+        await client.query('ROLLBACK');
+        throw error;
+    } finally {
+        client.release();
+    }
 };
+
 
 // delete event
 const deleteEvent = async (id: number, organizerId: number): Promise<boolean> => {
