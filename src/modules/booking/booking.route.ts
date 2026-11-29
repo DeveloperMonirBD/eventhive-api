@@ -25,4 +25,7 @@ router.get(
     catchAsync(bookingController.getUserBookings)
 );
 
+// cancel booking
+router.patch('/:id/cancel', authMiddleware, catchAsync(bookingController.cancelBooking));
+
 export const bookingRoute = router

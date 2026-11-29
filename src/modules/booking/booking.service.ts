@@ -33,8 +33,32 @@ const getUserBookings = async (userId: number) => {
     return result;
 };
 
+// Cancel booking
+const cancelBooking = async (bookingId: number, userId: number) => {
+    const result = await bookingRepository.cancelBooking(bookingId, userId);
+
+    if (result.status === 'not_found') {
+        throw new AppError(404, 'Booking not found');
+    }
+
+    if (result.status === 'forbidden') {
+        throw new AppError(403, 'You do not have permission to cancel this booking');
+    }
+
+    if (result.status === 'already_cancelled') {
+        throw new AppError(409, 'Booking is already cancelled');
+    }
+
+    if (result.status === 'past_event') {
+        throw new AppError(400, 'Cannot cancel booking after the event has started');
+    }
+
+    return result.data;
+};
+
 
 export const bookingService = {
     createBooking,
-    getUserBookings
+    getUserBookings,
+    cancelBooking
 };
