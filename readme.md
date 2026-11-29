@@ -65,6 +65,9 @@ The project follows a modular architecture with four main application layers:
 src/
 ├── app.ts
 ├── server.ts
+|
+|-- postman/
+|   └── EventHive-API.postman_collection.json
 │
 ├── config/
 │   ├── db.ts
@@ -102,7 +105,8 @@ src/
 │       └── booking.validation.ts
 │
 ├── types/
-│   └── express.d.ts
+│   |── express.d.ts
+|   └── index.ts
 │
 └── utils/
     ├── AppError.ts
