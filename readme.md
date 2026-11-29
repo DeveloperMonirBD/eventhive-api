@@ -216,7 +216,6 @@ http://localhost:5000/api/v1
 | ------ | -------------- | --------- | ---------------------- |
 | POST   | `/auth/signup` | Public    | Register a new user    |
 | POST   | `/auth/login`  | Public    | Login user             |
-| GET    | `/auth/me`     | Protected | Get authenticated user |
 
 ### Event APIs
 
