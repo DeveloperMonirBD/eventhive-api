@@ -62,56 +62,67 @@ The project follows a modular architecture with four main application layers:
 **Route → Controller → Service → Repository**
 
 ```text
-src/
-├── app.ts
-├── server.ts
-|
-|-- postman/
-|   └── EventHive-API.postman_collection.json
+eventhive-api/
 │
-├── config/
-│   ├── db.ts
-│   └── env.ts
-│
-├── middleware/
-│   ├── auth.middleware.ts
-│   ├── authorizeRole.ts
-│   ├── globalErrorHandler.ts
-│   └── validateRequest.ts
-│
-├── modules/
-│   ├── auth/
-│   │   ├── auth.controller.ts
-│   │   ├── auth.interface.ts
-│   │   ├── auth.repository.ts
-│   │   ├── auth.route.ts
-│   │   ├── auth.service.ts
-│   │   └── auth.validation.ts
+├── src/
+│   ├── app.ts
+│   ├── server.ts
 │   │
-│   ├── event/
-│   │   ├── event.controller.ts
-│   │   ├── event.interface.ts
-│   │   ├── event.repository.ts
-│   │   ├── event.route.ts
-│   │   ├── event.service.ts
-│   │   └── event.validation.ts
+│   ├── config/
+│   │   ├── db.ts
+│   │   └── env.ts
 │   │
-│   └── booking/
-│       ├── booking.controller.ts
-│       ├── booking.interface.ts
-│       ├── booking.repository.ts
-│       ├── booking.route.ts
-│       ├── booking.service.ts
-│       └── booking.validation.ts
+│   ├── middleware/
+│   │   ├── auth.middleware.ts
+│   │   ├── authorizeRole.ts
+│   │   ├── globalErrorHandler.ts
+│   │   └── validateRequest.ts
+│   │
+│   ├── modules/
+│   │   ├── auth/
+│   │   │   ├── auth.controller.ts
+│   │   │   ├── auth.interface.ts
+│   │   │   ├── auth.repository.ts
+│   │   │   ├── auth.route.ts
+│   │   │   ├── auth.service.ts
+│   │   │   └── auth.validation.ts
+│   │   │
+│   │   ├── event/
+│   │   │   ├── event.controller.ts
+│   │   │   ├── event.interface.ts
+│   │   │   ├── event.repository.ts
+│   │   │   ├── event.route.ts
+│   │   │   ├── event.service.ts
+│   │   │   └── event.validation.ts
+│   │   │
+│   │   └── booking/
+│   │       ├── booking.controller.ts
+│   │       ├── booking.interface.ts
+│   │       ├── booking.repository.ts
+│   │       ├── booking.route.ts
+│   │       ├── booking.service.ts
+│   │       └── booking.validation.ts
+│   │
+│   ├── types/
+│   │   ├── express.d.ts
+│   │   └── index.ts
+│   │
+│   └── utils/
+│       ├── AppError.ts
+│       ├── catchAsync.ts
+│       └── sendResponse.ts
 │
-├── types/
-│   |── express.d.ts
-|   └── index.ts
+├── postman/
+│   └── EventHive-API.postman_collection.json
 │
-└── utils/
-    ├── AppError.ts
-    ├── catchAsync.ts
-    └── sendResponse.ts
+├── .env
+├── .env.example
+├── .gitignore
+|-- eventhive-erd.drawio
+├── package.json
+├── package-lock.json
+├── tsconfig.json
+└── README.md
 ```
 
 ### Layer Responsibilities
