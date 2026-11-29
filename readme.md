@@ -1,12 +1,16 @@
 # EventHive API – Event & Ticket Booking Platform
 
-EventHive is a backend REST API for managing events and ticket bookings. It allows users to register, authenticate, create and manage events, book event tickets, view their bookings, and cancel bookings.
+EventHive is a backend REST API for managing events and ticket bookings. It allows users to
+register, authenticate, create and manage events, book event tickets, view their bookings, and
+cancel bookings.
 
-The application is built with Node.js, Express.js, TypeScript, and PostgreSQL, following a modular and layered architecture.
+The application is built with Node.js, Express.js, TypeScript, and PostgreSQL, following a modular
+and layered architecture.
 
 ## Features
 
 ### Authentication
+
 - User registration and login
 - Password hashing using bcrypt
 - JWT-based authentication
@@ -14,6 +18,7 @@ The application is built with Node.js, Express.js, TypeScript, and PostgreSQL, f
 - Protected API routes
 
 ### Event Management
+
 - Create new events (Organizer only)
 - Retrieve all events
 - Search events
@@ -23,6 +28,7 @@ The application is built with Node.js, Express.js, TypeScript, and PostgreSQL, f
 - Track available seats
 
 ### Booking Management
+
 - Book event tickets
 - Calculate total booking price automatically
 - Prevent booking for past events
@@ -32,6 +38,7 @@ The application is built with Node.js, Express.js, TypeScript, and PostgreSQL, f
 - Automatically restore available seats after cancellation
 
 ### Additional Features
+
 - Centralized error handling
 - Request validation using Zod
 - Reusable response utility
@@ -41,19 +48,19 @@ The application is built with Node.js, Express.js, TypeScript, and PostgreSQL, f
 
 ## Tech Stack
 
-| Technology | Purpose |
-|---|---|
-| Node.js | JavaScript runtime |
-| Express.js 5 | Backend framework |
-| TypeScript | Type safety |
-| PostgreSQL | Relational database |
-| NeonDB | Cloud PostgreSQL hosting |
-| `pg` | PostgreSQL connection |
-| JWT | Authentication |
-| bcryptjs | Password hashing |
-| Zod | Request validation |
-| dotenv | Environment configuration |
-| tsx | Development server |
+| Technology   | Purpose                   |
+| ------------ | ------------------------- |
+| Node.js      | JavaScript runtime        |
+| Express.js 5 | Backend framework         |
+| TypeScript   | Type safety               |
+| PostgreSQL   | Relational database       |
+| NeonDB       | Cloud PostgreSQL hosting  |
+| `pg`         | PostgreSQL connection     |
+| JWT          | Authentication            |
+| bcryptjs     | Password hashing          |
+| Zod          | Request validation        |
+| dotenv       | Environment configuration |
+| tsx          | Development server        |
 
 ## Project Architecture
 
@@ -118,7 +125,7 @@ eventhive-api/
 ├── .env
 ├── .env.example
 ├── .gitignore
-|-- eventhive-erd.drawio
+├── eventhive-erd.drawio
 ├── package.json
 ├── package-lock.json
 ├── tsconfig.json
@@ -142,50 +149,50 @@ EventHive uses PostgreSQL with three main tables.
 
 Stores user account information.
 
-| Column | Description |
-|---|---|
-| id | Primary key |
-| name | User's name |
-| email | Unique email address |
-| password | Hashed password |
-| role | attendee or organizer |
-| is_active | Account status |
+| Column     | Description           |
+| ---------- | --------------------- |
+| id         | Primary key           |
+| name       | User's name           |
+| email      | Unique email address  |
+| password   | Hashed password       |
+| role       | attendee or organizer |
+| is_active  | Account status        |
 | created_at | Account creation time |
-| updated_at | Last update time |
+| updated_at | Last update time      |
 
 ### Events
 
 Stores event information.
 
-| Column | Description |
-|---|---|
-| id | Primary key |
-| title | Event title |
-| description | Event description |
-| category | Event category |
-| date | Event date and time |
-| location | Event location |
-| total_seats | Total available capacity |
-| available_seats | Remaining seats |
-| price | Ticket price |
-| organizer_id | Event creator's user ID |
-| created_at | Creation time |
-| updated_at | Last update time |
+| Column          | Description              |
+| --------------- | ------------------------ |
+| id              | Primary key              |
+| title           | Event title              |
+| description     | Event description        |
+| category        | Event category           |
+| date            | Event date and time      |
+| location        | Event location           |
+| total_seats     | Total available capacity |
+| available_seats | Remaining seats          |
+| price           | Ticket price             |
+| organizer_id    | Event creator's user ID  |
+| created_at      | Creation time            |
+| updated_at      | Last update time         |
 
 ### Bookings
 
 Stores ticket booking information.
 
-| Column | Description |
-|---|---|
-| id | Primary key |
-| event_id | References events |
-| attendee_id | References users |
-| tickets_booked | Number of tickets |
-| total_price | Total booking price |
-| status | confirmed or cancelled |
-| created_at | Booking creation time |
-| updated_at | Last update time |
+| Column         | Description            |
+| -------------- | ---------------------- |
+| id             | Primary key            |
+| event_id       | References events      |
+| attendee_id    | References users       |
+| tickets_booked | Number of tickets      |
+| total_price    | Total booking price    |
+| status         | confirmed or cancelled |
+| created_at     | Booking creation time  |
+| updated_at     | Last update time       |
 
 ### Relationships
 
@@ -205,20 +212,20 @@ http://localhost:5000/api/v1
 
 ### Authentication APIs
 
-| Method | Endpoint | Access | Description |
-|---|---|---|---|
-| POST | `/auth/signup` | Public | Register a new user |
-| POST | `/auth/login` | Public | Login user |
-| GET | `/auth/me` | Protected | Get authenticated user |
+| Method | Endpoint       | Access    | Description            |
+| ------ | -------------- | --------- | ---------------------- |
+| POST   | `/auth/signup` | Public    | Register a new user    |
+| POST   | `/auth/login`  | Public    | Login user             |
+| GET    | `/auth/me`     | Protected | Get authenticated user |
 
 ### Event APIs
 
-| Method | Endpoint | Access | Description |
-|---|---|---|---|
-| POST | `/events` | Organizer | Create an event |
-| GET | `/events` | Public | Get all events |
-| GET | `/events/:id` | Public | Get single event |
-| PATCH | `/events/:id` | Organizer | Update own event |
+| Method | Endpoint      | Access    | Description      |
+| ------ | ------------- | --------- | ---------------- |
+| POST   | `/events`     | Organizer | Create an event  |
+| GET    | `/events`     | Public    | Get all events   |
+| GET    | `/events/:id` | Public    | Get single event |
+| PATCH  | `/events/:id` | Organizer | Update own event |
 | DELETE | `/events/:id` | Organizer | Delete own event |
 
 **Search events:**
@@ -229,11 +236,11 @@ GET /api/v1/events?search=technology
 
 ### Booking APIs
 
-| Method | Endpoint | Access | Description |
-|---|---|---|---|
-| POST | `/bookings` | Authenticated | Book event tickets |
-| GET | `/bookings` | Authenticated | Get personal bookings |
-| PATCH | `/bookings/:id/cancel` | Booking owner | Cancel a booking |
+| Method | Endpoint               | Access        | Description           |
+| ------ | ---------------------- | ------------- | --------------------- |
+| POST   | `/bookings`            | Authenticated | Book event tickets    |
+| GET    | `/bookings`            | Authenticated | Get personal bookings |
+| PATCH  | `/bookings/:id/cancel` | Booking owner | Cancel a booking      |
 
 ### Authentication
 
@@ -255,10 +262,10 @@ POST /api/v1/auth/signup
 
 ```json
 {
-  "name": "John Doe",
-  "email": "john@example.com",
-  "password": "password123",
-  "role": "attendee"
+    "name": "John Doe",
+    "email": "john@example.com",
+    "password": "password123",
+    "role": "attendee"
 }
 ```
 
@@ -270,13 +277,13 @@ POST /api/v1/events
 
 ```json
 {
-  "title": "TypeScript Masterclass",
-  "description": "Learn TypeScript from basics to advanced.",
-  "category": "Technology",
-  "date": "2026-12-10T10:00:00.000Z",
-  "location": "Dhaka Tech Hub",
-  "total_seats": 100,
-  "price": 1500
+    "title": "TypeScript Masterclass",
+    "description": "Learn TypeScript from basics to advanced.",
+    "category": "Technology",
+    "date": "2026-12-10T10:00:00.000Z",
+    "location": "Dhaka Tech Hub",
+    "total_seats": 100,
+    "price": 1500
 }
 ```
 
@@ -288,8 +295,8 @@ POST /api/v1/bookings
 
 ```json
 {
-  "event_id": 1,
-  "tickets_booked": 2
+    "event_id": 1,
+    "tickets_booked": 2
 }
 ```
 
@@ -301,9 +308,9 @@ EventHive uses centralized error handling to maintain consistent API responses.
 
 ```json
 {
-  "success": true,
-  "message": "Tickets booked successfully",
-  "data": {}
+    "success": true,
+    "message": "Tickets booked successfully",
+    "data": {}
 }
 ```
 
@@ -311,23 +318,23 @@ EventHive uses centralized error handling to maintain consistent API responses.
 
 ```json
 {
-  "success": false,
-  "message": "Event not found"
+    "success": false,
+    "message": "Event not found"
 }
 ```
 
 ### HTTP Status Codes
 
-| Status | Description |
-|---|---|
-| 200 | Successful request |
-| 201 | Resource created |
-| 400 | Validation or business rule error |
-| 401 | Unauthorized |
-| 403 | Forbidden |
-| 404 | Resource not found |
-| 409 | Conflict |
-| 500 | Internal server error |
+| Status | Description                       |
+| ------ | --------------------------------- |
+| 200    | Successful request                |
+| 201    | Resource created                  |
+| 400    | Validation or business rule error |
+| 401    | Unauthorized                      |
+| 403    | Forbidden                         |
+| 404    | Resource not found                |
+| 409    | Conflict                          |
+| 500    | Internal server error             |
 
 ## Installation Guide
 
@@ -365,7 +372,8 @@ JWT_EXPIRES_IN=1d
 
 Replace the database connection string and JWT secrets with your own values.
 
-**Note:** The current application uses JWT access tokens. Refresh token functionality is not part of the implemented requirements.
+**Note:** The current application uses JWT access tokens. Refresh token functionality is not part of
+the implemented requirements.
 
 ### 5. Run the Development Server
 
@@ -381,21 +389,21 @@ http://localhost:5000
 
 ## Available Scripts
 
-| Command | Description |
-|---|---|
-| `npm run dev` | Start development server |
-| `npm run build` | Compile TypeScript |
-| `npm start` | Run compiled application |
+| Command         | Description              |
+| --------------- | ------------------------ |
+| `npm run dev`   | Start development server |
+| `npm run build` | Compile TypeScript       |
+| `npm start`     | Run compiled application |
 
 ## Environment Variables
 
-| Variable | Description |
-|---|---|
-| `PORT` | Application port |
-| `DATABASE_URL` | PostgreSQL database connection string |
-| `JWT_SECRET` | JWT access token secret |
-| `JWT_REFRESH_SECRET` | Reserved environment variable |
-| `JWT_EXPIRES_IN` | JWT access token expiration |
+| Variable             | Description                           |
+| -------------------- | ------------------------------------- |
+| `PORT`               | Application port                      |
+| `DATABASE_URL`       | PostgreSQL database connection string |
+| `JWT_SECRET`         | JWT access token secret               |
+| `JWT_REFRESH_SECRET` | Reserved environment variable         |
+| `JWT_EXPIRES_IN`     | JWT access token expiration           |
 
 ## Security
 

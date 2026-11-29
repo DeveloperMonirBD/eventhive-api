@@ -3,7 +3,6 @@ import validateRequest from "../../middleware/validateRequest";
 import catchAsync from "../../utils/catchAsync";
 import { authController } from "./auth.controller";
 import { loginValidationSchema, signupValidationSchema } from "./auth.validation";
-import authMiddleware from "../../middleware/auth.middleware";
 
 
 const router = Router();
@@ -21,11 +20,5 @@ router.post(
     validateRequest(loginValidationSchema),
     catchAsync(authController.login)
 );
-
-router.get(
-    '/me',
-    authMiddleware,
-    catchAsync(authController.getMe)
-)
 
 export const authRoute = router;
