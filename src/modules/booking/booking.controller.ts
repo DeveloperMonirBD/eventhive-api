@@ -1,9 +1,9 @@
-import type { RequestHandler } from 'express';
+import type { Request, RequestHandler, Response } from 'express';
 import { bookingService } from './booking.service';
 import { sendResponse } from '../../utils/sendResponse';
 
-
-const createBooking: RequestHandler = async (req, res) => {
+// create booking
+const createBooking = async (req: Request, res: Response) => {
     const result = await bookingService.createBooking(req.body, req.user!.id);
 
     sendResponse(res, {
@@ -13,6 +13,18 @@ const createBooking: RequestHandler = async (req, res) => {
     });
 };
 
+// get user bookings
+const getUserBookings = async (req: Request, res:Response) => {
+    const result = await bookingService.getUserBookings(req.user!.id);
+
+    sendResponse(res, {
+        statusCode: 200,
+        message: 'Bookings retrieved successfully',
+        data: result
+    });
+};
+
 export const bookingController = {
-    createBooking
+    createBooking,
+    getUserBookings
 };

@@ -2,7 +2,7 @@ import AppError from '../../utils/AppError';
 import type { ICreateBookingPayload } from './booking.interface';
 import { bookingRepository } from './booking.repository';
 
-
+// create booking
 const createBooking = async (payload: ICreateBookingPayload, attendeeId: number) => {
     const result = await bookingRepository.createBooking(payload, attendeeId);
 
@@ -25,6 +25,16 @@ const createBooking = async (payload: ICreateBookingPayload, attendeeId: number)
     return result.data;
 };
 
+
+// get user bookings
+const getUserBookings = async (userId: number) => {
+    const result = await bookingRepository.getUserBookings(userId);
+
+    return result;
+};
+
+
 export const bookingService = {
-    createBooking
+    createBooking,
+    getUserBookings
 };

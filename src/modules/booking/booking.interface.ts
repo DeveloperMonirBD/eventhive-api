@@ -14,3 +14,17 @@ export interface ICreateBookingPayload {
     event_id: number;
     tickets_booked: number;
 }
+
+export interface IUserBooking {
+    id: number;
+    event: {
+        id: number;
+        title: string;
+        date: Date;
+        location: string;
+    };
+    tickets_booked: number;
+    total_price: string;
+    status: 'confirmed' | 'cancelled';
+    created_at: Date;
+}
