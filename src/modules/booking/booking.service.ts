@@ -1,0 +1,30 @@
+import AppError from '../../utils/AppError';
+import type { ICreateBookingPayload } from './booking.interface';
+import { bookingRepository } from './booking.repository';
+
+
+const createBooking = async (payload: ICreateBookingPayload, attendeeId: number) => {
+    const result = await bookingRepository.createBooking(payload, attendeeId);
+
+    if (result.status === 'event_not_found') {
+        throw new AppError(404, 'Event not found');
+    }
+
+    if (result.status === 'own_event') {
+        throw new AppError(403, 'You cannot book your own event');
+    }
+
+    if (result.status === 'past_event') {
+        throw new AppError(400, 'Cannot book a past event');
+    }
+
+    if (result.status === 'insufficient_seats') {
+        throw new AppError(400, 'Not enough available seats');
+    }
+
+    return result.data;
+};
+
+export const bookingService = {
+    createBooking
+};

@@ -2,6 +2,9 @@ import type { ErrorRequestHandler } from 'express';
 import AppError from '../utils/AppError';
 
 const globalErrorHandler: ErrorRequestHandler = (error, req, res, next) => {
+    console.error('Global Error:', error);
+
+    
     let statusCode = 500;
     let message = 'Internal Server Error';
     let errors;
