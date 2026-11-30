@@ -7,6 +7,20 @@ cancel bookings.
 The application is built with Node.js, Express.js, TypeScript, and PostgreSQL, following a modular
 and layered architecture.
 
+## 🌐 Live Deployment
+
+**Live API:** https://eventhieve-api.vercel.app/
+
+**GitHub Repository:** https://github.com/DeveloperMonirBD/eventhive-api
+
+## Technical Interview Videos
+
+1. **Role-Based Authorization (RBAC):**
+   [Watch Video](https://drive.google.com/file/d/11-IKKtfSPIy2jJ_PztEZ-MZxL9LjWBwY/view?usp=sharing)
+
+2. **SQL Injection & Parameterized Queries:**
+   [Watch Video](https://drive.google.com/file/d/1CcwLb_RXfOfXrpHfvxdowdpZ0Cby-zZh/view?usp=sharing)
+
 ## Features
 
 ### Authentication
@@ -212,10 +226,10 @@ http://localhost:5000/api/v1
 
 ### Authentication APIs
 
-| Method | Endpoint       | Access    | Description            |
-| ------ | -------------- | --------- | ---------------------- |
-| POST   | `/auth/signup` | Public    | Register a new user    |
-| POST   | `/auth/login`  | Public    | Login user             |
+| Method | Endpoint       | Access | Description         |
+| ------ | -------------- | ------ | ------------------- |
+| POST   | `/auth/signup` | Public | Register a new user |
+| POST   | `/auth/login`  | Public | Login user          |
 
 ### Event APIs
 
